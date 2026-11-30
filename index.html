@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 9 · Arguing with Nuance · Current Issues BP/AAP</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#16345f;--navy-2:#21477a;--gold:#d29f1c;--gold-ink:#8a6508;
+  --head:#16345f;--ink:#1c2433;--muted:#566079;--line:#d6dce8;--bg:#eef1f6;--card:#fff;--field:#fbfcfe;--chip:#f0f3f8;
+  --engage:#2f6db5;--engage-soft:#e8f0fa;--study:#16345f;--study-soft:#e9edf4;--act:#b8860b;--act-soft:#fbf3de;
+  --ok:#1f7a4d;--ok-soft:#e5f4ec;--no:#b3261e;--no-soft:#fbe9e7;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --head:#a9c3ec;--ink:#e5e9f1;--muted:#a7b1c5;--line:#33405a;--bg:#0f1522;--card:#172033;--field:#1b2740;--chip:#22304d;
+    --engage-soft:#1b2c47;--study-soft:#1d2840;--act-soft:#352c14;--ok-soft:#133224;--no-soft:#3b1c1a;--gold-ink:#e8c36a;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,h4{font-family:Montserrat,"Libre Franklin",system-ui,sans-serif;color:var(--head);line-height:1.2;margin:0}
+a{color:var(--engage)}
+@media (prefers-color-scheme:dark){a{color:#8fb8ef}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 48px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 0 var(--gold)}
+.bar-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.bar nav{display:flex;gap:4px;flex-wrap:wrap}
+.bar nav a{color:#fff;text-decoration:none;padding:4px 10px;border-radius:6px;font-size:15px}
+.bar nav a:hover{background:rgba(255,255,255,.12)}
+.bar .sp{flex:1}
+.timer{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);padding:3px 6px 3px 10px;border-radius:8px}
+.timer input{width:52px;font:inherit;font-size:15px;padding:2px 4px;border-radius:5px;border:0;background:#fff;color:#16345f}
+.timer output{font:600 18px/1 Montserrat,system-ui,sans-serif;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.timer.done output{color:#ffd36b;animation:blink 1s 4}
+@keyframes blink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.timer.done output{animation:none}}
+.tb{font:600 15px/1 "Libre Franklin",system-ui,sans-serif;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:7px 11px;border-radius:7px;cursor:pointer}
+.tb:hover{background:rgba(255,255,255,.14)}
+.tb.gold{background:var(--gold);border-color:var(--gold);color:#16345f}
+.saved{font-size:15px;opacity:.85;min-width:66px}
+
+/* boarding pass header */
+.pass{display:grid;grid-template-columns:1fr 300px;margin:22px 0 14px;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.pass-main{background:var(--navy);color:#fff;padding:22px 26px 20px;position:relative}
+.pass-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.logo{height:52px;width:auto;display:block}
+.course{text-align:right;font-size:15px;line-height:1.35;color:#d9e2f0}
+.course b{color:#fff;font-family:Montserrat,system-ui,sans-serif;display:block}
+.kicker{margin:18px 0 6px;color:var(--gold);font-weight:600;font-size:16px}
+.pass h1{color:#fff;font-size:clamp(26px,3.6vw,38px);font-weight:800;letter-spacing:-.01em;max-width:20ch}
+.route{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.route div{display:flex;flex-direction:column}
+.route small{font-size:15px;color:#b9c7dd}
+.route b{font:700 18px/1.2 Montserrat,system-ui,sans-serif}
+.route .line{flex:0 1 120px;height:0;border-top:2px dashed rgba(255,255,255,.45);position:relative}
+.route .line::after{content:"✈";position:absolute;right:-6px;top:-14px;color:var(--gold);font-size:18px}
+.pass-stub{background:var(--card);padding:18px 20px;border-left:3px dashed var(--line);position:relative;display:flex;flex-direction:column;gap:10px}
+.pass-stub::before,.pass-stub::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.pass-stub::before{top:-11px}.pass-stub::after{bottom:-11px}
+.pass-stub label{font-size:15px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.stub-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:4px}
+.stub-grid small{display:block;font-size:15px;color:var(--muted)}
+.stub-grid b{font:700 16px/1.25 Montserrat,system-ui,sans-serif;color:var(--head)}
+
+/* goals + day map */
+.goals{background:var(--card);border-radius:12px;padding:14px 18px;border-left:5px solid var(--gold);margin-bottom:12px}
+.goals h2{font-size:17px;margin-bottom:6px}
+.goals ol{margin:0;padding-left:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px}
+.daymap{display:grid;grid-template-columns:100fr 30fr 100fr;gap:6px;margin-bottom:22px}
+.daymap a{display:block;text-decoration:none;border-radius:10px;padding:9px 14px;color:#fff;font-size:15px;line-height:1.35}
+.daymap a b{display:block;font:700 16px/1.25 Montserrat,system-ui,sans-serif}
+.dm1{background:var(--engage)}.dm2{background:#8b94a6}.dm3{background:var(--navy-2)}
+
+/* lessons + stages */
+.lesson{margin-top:26px}
+.lesson-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--navy);padding-bottom:8px;margin-bottom:4px}
+.lesson-h .ln{font:700 15px/1 Montserrat,system-ui,sans-serif;background:var(--navy);color:#fff;padding:6px 10px;border-radius:6px}
+.lesson-h h2{font-size:clamp(21px,2.6vw,27px)}
+.stage{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font:700 16px/1 Montserrat,system-ui,sans-serif}
+.stage .pill{padding:6px 12px;border-radius:20px;color:#fff}
+.stage .rule{flex:1;height:2px;background:var(--line)}
+.st-e .pill{background:var(--engage)}.st-s .pill{background:var(--study)}.st-a .pill{background:var(--act)}
+.time{font:400 15px/1 "Libre Franklin",system-ui,sans-serif;color:var(--muted)}
+
+.act{background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:12px;border:1px solid var(--line)}
+.act-h{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.act-h .code{font:700 15px/1 Montserrat,system-ui,sans-serif;color:var(--muted)}
+.act-h h3{font-size:19px;flex:1;min-width:200px}
+.inst{margin:0 0 10px}
+.hyb{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:var(--engage-soft);font-size:15px}
+.hyb b{color:var(--head)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* fields */
+input[type=text],input[type=date],input[type=number],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:6px 9px;width:100%}
+textarea{min-height:64px;resize:vertical;field-sizing:content;line-height:1.5}
+textarea.tall{min-height:120px}
+textarea.essay{min-height:340px}
+select{width:auto;cursor:pointer}
+.fl{display:block;font-weight:600;font-size:15px;margin:8px 0 4px;color:var(--head)}
+
+/* scale (agree-o-meter) */
+.scale-row{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.scale-row p{margin:0}
+.scale{display:flex;gap:4px}
+.scale label{position:relative;cursor:pointer}
+.scale input,.corners input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:inline-block;min-width:40px;text-align:center;padding:5px 8px;border-radius:6px;border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--muted)}
+.scale input:checked+span{background:var(--engage);border-color:var(--engage);color:#fff}
+.scale input:focus-visible+span,.corners input:focus-visible+span{outline:3px solid var(--gold)}
+.key{font-size:15px;color:var(--muted);margin:6px 0 0}
+
+/* guess */
+.guess{display:grid;grid-template-columns:1fr 92px 70px;gap:6px 12px;align-items:center}
+.guess .row{display:contents}
+.guess input{text-align:center}
+.ansnum{font:700 18px/1 Montserrat,system-ui,sans-serif;color:var(--ok);visibility:hidden}
+.guess.revealed .ansnum{visibility:visible}
+
+/* source card */
+.src{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:var(--chip);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.src dt{font-weight:600;color:var(--muted)}
+.src dd{margin:0}
+.src a{font-weight:600}
+
+/* vocab */
+.defs{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.defs li{background:var(--chip);border-radius:7px;padding:5px 10px}
+.defs b{color:var(--head);margin-right:6px}
+.match{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+.match span{font-weight:600}
+.gloss{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gloss div{background:var(--chip);border-radius:8px;padding:8px 10px;font-size:15px}
+.gloss b{display:block;color:var(--head);font-size:16px}
+.gaps{margin:0;padding-left:24px;display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}
+.gaps li{line-height:1.9}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.bank span{background:var(--act-soft);border-radius:14px;padding:2px 11px;font-size:15px;font-weight:600}
+.bank span.old{background:var(--engage-soft)}
+
+/* reading */
+.reading{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px 18px;column-count:2;column-gap:28px;column-rule:1px solid var(--line)}
+.reading h4{font-size:16px;margin:0 0 4px;break-after:avoid}
+.reading p{margin:0 0 12px;break-inside:avoid-column}
+.note{font-size:15px;color:var(--muted);margin:6px 0 0}
+
+/* quiz */
+.quiz .q{padding:8px 0;border-bottom:1px dashed var(--line)}
+.quiz .q:last-of-type{border-bottom:0}
+.qt{margin:0 0 4px;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:3px 6px;border-radius:6px;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--navy)}
+.opt:hover{background:var(--chip)}
+.q.ok{background:linear-gradient(90deg,var(--ok-soft),transparent 70%)}
+.q.no{background:linear-gradient(90deg,var(--no-soft),transparent 70%)}
+.q.ok .qt::after{content:"  ✓";color:var(--ok)}
+.q.no .qt::after{content:"  ✗";color:var(--no)}
+.opt.is-ans{font-weight:600;color:var(--ok)}
+select.ok{border-color:var(--ok);background:var(--ok-soft)}
+select.no{border-color:var(--no);background:var(--no-soft)}
+.exp{display:none;margin:4px 0 2px 6px;font-size:15px;color:var(--muted);border-left:3px solid var(--gold);padding-left:9px}
+.exp.show{display:block}
+.qbar{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.btn{font:600 15px/1 "Libre Franklin",system-ui,sans-serif;background:var(--navy);color:#fff;border:0;padding:9px 14px;border-radius:7px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--head);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.12)}
+.score{font-weight:700;color:var(--head)}
+
+/* teaching boxes */
+.box{border-radius:10px;padding:12px 15px;background:var(--study-soft);margin-bottom:10px}
+.box h4{font-size:16px;margin-bottom:4px}
+.box p{margin:4px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.tbl th{background:var(--chip);color:var(--head)}
+.bad{color:var(--no)}.good{color:var(--ok)}
+.model{display:none;margin-top:6px;background:var(--ok-soft);border-radius:8px;padding:8px 12px;font-size:15.5px}
+.model.show{display:block}
+.item{margin-bottom:12px}
+.item>p{margin:0 0 4px}
+.phrases{display:flex;flex-wrap:wrap;gap:6px}
+.phrases span{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:15px}
+.steps{margin:0 0 10px;padding-left:22px}
+.steps li{margin-bottom:3px}
+
+/* corners */
+.corners{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.corners label{position:relative;cursor:pointer;display:block}
+.corners span{display:block;height:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15.5px}
+.corners span b{display:block;font:800 22px/1 Montserrat,system-ui,sans-serif;color:var(--engage);margin-bottom:4px}
+.corners input:checked+span{border-color:var(--engage);background:var(--engage-soft)}
+
+/* jigsaw */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.card{background:var(--field);border:1px solid var(--line);border-top:4px solid var(--engage);border-radius:10px;padding:10px 14px;font-size:15.5px}
+.card h4{font-size:16px;margin-bottom:4px}
+.card p{margin:0}
+.jig td{padding:4px}
+.jig textarea{min-height:52px;font-size:15.5px}
+.jig th:first-child,.jig td:first-child{width:70px;font-weight:700;color:var(--head);text-align:center}
+.rank td{vertical-align:middle}
+
+/* essay */
+.prompts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.prompts label{display:flex;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;background:var(--field)}
+.prompts input{margin-top:5px;accent-color:var(--navy)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.plan .full{grid-column:1/-1}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:6px 0}
+.checks label{display:flex;gap:8px;align-items:flex-start}
+.checks input{margin-top:5px;accent-color:var(--navy)}
+.meter{display:flex;align-items:center;gap:12px;margin:8px 0;flex-wrap:wrap}
+.meter .track{flex:1;min-width:180px;height:10px;background:var(--chip);border-radius:6px;overflow:hidden;position:relative}
+.meter .fill{height:100%;width:0;background:var(--gold);transition:width .2s}
+.meter .zone{position:absolute;top:0;bottom:0;left:calc(500/700*100%);width:calc(100/700*100%);border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+.meter .wc{font-weight:700;min-width:170px}
+.meter.inrange .fill{background:var(--ok)}
+.meter.over .fill{background:var(--no)}
+.vchips{display:flex;flex-wrap:wrap;gap:5px}
+.vchips span{font-size:15px;padding:2px 9px;border-radius:12px;border:1px solid var(--line);color:var(--muted)}
+.vchips span.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.community{border:2px solid var(--gold);background:var(--act-soft);border-radius:12px;padding:12px 16px;margin-top:12px}
+.community h4{font-size:17px}
+.breakblk{margin:26px 0 0;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.breakblk h2{font-size:22px}
+.breakblk p{margin:6px auto 0;max-width:62ch}
+.foot{margin-top:28px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.foot ul{padding-left:20px;margin:6px 0}
+.printhead{display:none}
+
+@media (max-width:860px){
+  .pass{grid-template-columns:1fr}
+  .pass-stub{border-left:0;border-top:3px dashed var(--line)}
+  .pass-stub::before,.pass-stub::after{display:none}
+  .goals ol{grid-template-columns:1fr}
+  .g2,.g3,.prompts,.plan,.checks,.gaps{grid-template-columns:1fr}
+  .gloss{grid-template-columns:1fr 1fr}
+  .corners{grid-template-columns:1fr 1fr}
+  .reading{column-count:1}
+  .opts{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .bar nav{display:none}
+  .bar-in{gap:6px 8px;padding:6px 10px}
+  .scale-row{grid-template-columns:1fr}
+  .scale span{min-width:34px;padding:5px 6px}
+  .gloss,.corners{grid-template-columns:1fr}
+  .daymap{grid-template-columns:1fr}
+  .guess{grid-template-columns:1fr 70px 56px}
+  .jig th:first-child,.jig td:first-child{width:40px}
+  .act{padding:14px 12px}
+}
+
+@media print{
+  :root{--head:#16345f;--ink:#111;--muted:#4a5266;--line:#c9d0dc;--bg:#fff;--card:#fff;--field:#fff;--chip:#f2f4f8;--engage-soft:#eef3fa;--study-soft:#f1f3f7;--act-soft:#fcf6e6;--ok-soft:#e9f5ee;--no-soft:#fcecea;color-scheme:light}
+  @page{size:A4;margin:11mm}
+  body{font-size:11pt;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,.btn,.qbar .btn,.noprint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .pass{margin-top:0;grid-template-columns:1fr 250px}
+  .pass-stub{border-left:3px dashed var(--line);border-top:0}
+  .pass-stub::before,.pass-stub::after{display:block;background:#fff}
+  .goals ol{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:1fr}
+  .plan,.gaps{grid-template-columns:1fr 1fr}
+  .pass-top{flex-direction:column;gap:6px}
+  .course{text-align:left}
+  .g3,.prompts{grid-template-columns:repeat(3,1fr)}
+  .gloss{grid-template-columns:repeat(4,1fr)}
+  .corners{grid-template-columns:repeat(4,1fr)}
+  .opts{grid-template-columns:1fr 1fr}
+  .reading{column-count:2}
+  .cards{grid-template-columns:1fr 1fr}
+  .act{border:1px solid var(--line);break-inside:auto;padding:10px 12px}
+  .act-h,.stage,.lesson-h{break-after:avoid}
+  .q,.scale-row,.item,.card,.box,.src,.defs li,.gloss div,.corners label,.prompts label,.community,.jig tr,.model.show,.plan>div,.guess,.breakblk{break-inside:avoid}
+  .hyb{background:none;border-left:3px solid var(--engage);border-radius:0;padding:2px 10px}
+  textarea{field-sizing:content;min-height:0;overflow:visible;resize:none;border-color:#bbb}
+  textarea.essay{min-height:200px}
+  input,select,textarea{font-size:11pt}
+  .exp.show,.model.show{display:block}
+  a{color:#16345f;text-decoration:none}
+  .breakblk{padding:8px}
+  .lesson{break-before:page}
+  #l1{break-before:auto}
+  .daymap a{color:#fff}
+}
+
+</style>
+</head>
+<body>
+<div class="bar noprint" role="toolbar" aria-label="Worksheet tools">
+  <div class="bar-in">
+    <nav aria-label="Sections">
+      <a href="#l1">Lesson 1</a><a href="#brk">Break</a><a href="#l2">Lesson 2</a><a href="#a2g">Essay</a>
+    </nav>
+    <span class="sp"></span>
+    <div class="timer" id="timer">
+      <label for="tmin" style="font-size:15px">Timer</label>
+      <input id="tmin" class="nosave" type="number" min="1" max="120" value="10" aria-label="Minutes">
+      <output id="tout" aria-live="polite">10:00</output>
+      <button class="tb" id="tstart" type="button">Start</button>
+      <button class="tb" id="treset" type="button">Reset</button>
+    </div>
+    <span class="saved" id="saved" aria-live="polite"></span>
+    <button class="tb gold" id="pdf" type="button">Save as PDF</button>
+    <button class="tb" id="clear" type="button">Clear answers</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="pass">
+  <div class="pass-main">
+    <div class="pass-top">
+      <img class="logo" src="data:image/png;base64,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" alt="Approach International Student Center">
+      <div class="course"><b>Current Issues — BP / AAP</b>Fall 2026 · Hybrid · B2+</div>
+    </div>
+    <p class="kicker">Week 9 · Argumentative writing: nuance and concession</p>
+    <h1>“Yes, but…” Arguing about student life in the digital age</h1>
+    <div class="route">
+      <div><small>From</small><b>Strong opinion</b></div>
+      <span class="line" aria-hidden="true"></span>
+      <div><small>To</small><b>Nuanced argument</b></div>
+    </div>
+  </div>
+  <div class="pass-stub">
+    <label>Name<input type="text" id="s-name" autocomplete="name"></label>
+    <label>Date<input type="date" id="s-date"></label>
+    <div class="stub-grid">
+      <div><small>Week</small><b>9 of 11</b></div>
+      <div><small>Theme</small><b>Education &amp; student life</b></div>
+      <div><small>Assignment</small><b>A5 in progress</b></div>
+      <div><small>A5 due</small><b>Week 10</b></div>
+    </div>
+  </div>
+</header>
+
+<section class="goals">
+  <h2>By the end of today, you can…</h2>
+  <ol>
+    <li>tell a <b>nuanced</b> claim from a one-sided one, and spot claims, counterclaims and concessions in a report.</li>
+    <li>write a nuanced <b>thesis statement</b> and <b>hedge</b> claims (arguably, may, tends to).</li>
+    <li><b>concede and rebut</b> with albeit, nevertheless, admittedly, and plan a 500–600 word essay.</li>
+  </ol>
+</section>
+
+<div class="daymap noprint">
+  <a class="dm1" href="#l1"><b>Lesson 1 · 100 min</b>Topic 1: AI on campus</a>
+  <a class="dm2" href="#brk"><b>Break</b>30 min</a>
+  <a class="dm3" href="#l2"><b>Lesson 2 · 100 min</b>Topic 2: Digital well-being</a>
+</div>
+
+<!-- ===================== LESSON 1 ===================== -->
+<section class="lesson" id="l1">
+  <div class="lesson-h"><span class="ln">Lesson 1 · 100 min</span><h2>Topic 1: AI on campus — helper, shortcut, or both?</h2></div>
+
+  <div class="stage st-e"><span class="pill">Engage</span><span class="rule"></span><span class="time">15 min</span></div>
+
+  <div class="g2">
+  <article class="act" id="a1a">
+    <div class="act-h"><span class="code">1A</span><h3>Agree-o-meter</h3><span class="time">7 min</span></div>
+    <p class="inst">How far do you agree? Choose, then compare with a partner. Be ready to explain <b>one</b> answer.</p>
+    <div class="scale-row"><p>1. Using AI to explain a difficult idea is just like asking a tutor.</p>
+      <div class="scale" role="radiogroup" aria-label="Statement 1"><label><input type="radio" name="ag1" value="SD"><span>SD</span></label><label><input type="radio" name="ag1" value="D"><span>D</span></label><label><input type="radio" name="ag1" value="N"><span>?</span></label><label><input type="radio" name="ag1" value="A"><span>A</span></label><label><input type="radio" name="ag1" value="SA"><span>SA</span></label></div></div>
+    <div class="scale-row"><p>2. Teachers should tell students when they use AI to make lessons or give feedback.</p>
+      <div class="scale" role="radiogroup" aria-label="Statement 2"><label><input type="radio" name="ag2" value="SD"><span>SD</span></label><label><input type="radio" name="ag2" value="D"><span>D</span></label><label><input type="radio" name="ag2" value="N"><span>?</span></label><label><input type="radio" name="ag2" value="A"><span>A</span></label><label><input type="radio" name="ag2" value="SA"><span>SA</span></label></div></div>
+    <div class="scale-row"><p>3. If AI writes part of your essay, you haven’t really learned anything.</p>
+      <div class="scale" role="radiogroup" aria-label="Statement 3"><label><input type="radio" name="ag3" value="SD"><span>SD</span></label><label><input type="radio" name="ag3" value="D"><span>D</span></label><label><input type="radio" name="ag3" value="N"><span>?</span></label><label><input type="radio" name="ag3" value="A"><span>A</span></label><label><input type="radio" name="ag3" value="SA"><span>SA</span></label></div></div>
+    <div class="scale-row"><p>4. Students should be able to finish college without ever using AI.</p>
+      <div class="scale" role="radiogroup" aria-label="Statement 4"><label><input type="radio" name="ag4" value="SD"><span>SD</span></label><label><input type="radio" name="ag4" value="D"><span>D</span></label><label><input type="radio" name="ag4" value="N"><span>?</span></label><label><input type="radio" name="ag4" value="A"><span>A</span></label><label><input type="radio" name="ag4" value="SA"><span>SA</span></label></div></div>
+    <p class="key">SD strongly disagree · D disagree · ? not sure · A agree · SA strongly agree</p>
+    <label class="fl" for="ag-why">My reason for one answer (statement no. + because…)</label>
+    <input type="text" id="ag-why">
+    <p class="hyb"><b>Hybrid:</b> Online students type the statement number and their letters in the chat (e.g., “3 – D”). The teacher reads out two in-room and two online answers that disagree and asks each person why.</p>
+  </article>
+
+  <article class="act" id="a1b">
+    <div class="act-h"><span class="code">1B</span><h3>Guess the numbers</h3><span class="time">8 min</span></div>
+    <p class="inst">In October 2026, 5,034 US undergraduates answered a survey. Guess the percentage for each finding.</p>
+    <div class="guess" id="guess">
+      <div class="row"><span>a) rate the quality of their education as good or excellent</span><input type="number" min="0" max="100" aria-label="Guess a" placeholder="%"><span class="ansnum">81%</span></div>
+      <div class="row"><span>b) use generative or agentic AI routinely</span><input type="number" min="0" max="100" aria-label="Guess b" placeholder="%"><span class="ansnum">~80%</span></div>
+      <div class="row"><span>c) changed how they write to avoid being falsely flagged by AI detectors</span><input type="number" min="0" max="100" aria-label="Guess c" placeholder="%"><span class="ansnum">25%</span></div>
+      <div class="row"><span>d) say responsible AI should help them learn, not just do the work</span><input type="number" min="0" max="100" aria-label="Guess d" placeholder="%"><span class="ansnum">65%</span></div>
+      <div class="row"><span>e) say they face <b>no</b> significant barriers to academic success</span><input type="number" min="0" max="100" aria-label="Guess e" placeholder="%"><span class="ansnum">11%</span></div>
+    </div>
+    <div class="qbar"><button class="btn" type="button" data-reveal-guess="guess">Show the real numbers</button></div>
+    <label class="fl" for="g-sur">Which number surprised you most, and why?</label>
+    <input type="text" id="g-sur">
+    <p class="hyb"><b>Hybrid:</b> Everyone posts their guess for each item at the same moment: in-room students hold up fingers or write on a mini-whiteboard, online students type in the chat on “3-2-1-post”.</p>
+  </article>
+  </div>
+
+  <div class="stage st-s"><span class="pill">Study</span><span class="rule"></span><span class="time">50 min</span></div>
+
+  <article class="act" id="a1c">
+    <div class="act-h"><span class="code">1C</span><h3>Before you read: the source and eight key words</h3><span class="time">12 min</span></div>
+    <div class="g2">
+      <div>
+        <dl class="src">
+          <dt>Title</dt><dd><a href="https://www.google.com/search?q=site%3Ainsidehighered.com+%22As+AI+Changes+How+Students+Approach+College%2C+Old+Challenges+Persist%22" target="_blank" rel="noopener">As AI Changes How Students Approach College, Old Challenges Persist</a></dd>
+          <dt>Writer</dt><dd>Colleen Flaherty</dd>
+          <dt>Outlet</dt><dd>Inside Higher Ed (US news site about universities)</dd>
+          <dt>Date</dt><dd>17 November 2026</dd>
+          <dt>Type</dt><dd>News report based on survey data (Student Voice survey: 5,034 undergraduates, 310 mostly public colleges, October 2026)</dd>
+        </dl>
+        <label class="fl" for="c-cred">Credibility check (Week 1): Inside Higher Ed ran the survey <i>and</i> reports on it. Name one strength of this source and one question you would ask about it.</label>
+        <textarea id="c-cred"></textarea>
+      </div>
+      <div class="quiz">
+        <p class="inst" style="margin-bottom:6px">Match each word to its meaning (A–H).</p>
+        <ol class="defs">
+          <li><b>A</b>something (often money) that encourages people to do something</li>
+          <li><b>B</b>showing small but important differences; not simple or one-sided</li>
+          <li><b>C</b>to continue to exist, especially when unwanted or difficult</li>
+          <li><b>D</b>depending on someone or something to do things for you</li>
+          <li><b>E</b>honesty and strong moral principles</li>
+          <li><b>F</b>something that stops progress or makes it difficult</li>
+          <li><b>G</b>to choose not to do or use something</li>
+          <li><b>H</b>being open about what you do and why</li>
+        </ol>
+        <div class="match" style="margin-top:10px;grid-template-columns:1fr auto 1fr auto">
+          <span>persist</span><select data-ans="C" aria-label="persist"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+          <span>barrier</span><select data-ans="F" aria-label="barrier"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+          <span>transparency</span><select data-ans="H" aria-label="transparency"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+          <span>reliant on</span><select data-ans="D" aria-label="reliant on"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+          <span>nuanced</span><select data-ans="B" aria-label="nuanced"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+          <span>abstain from</span><select data-ans="G" aria-label="abstain from"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+          <span>integrity</span><select data-ans="E" aria-label="integrity"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+          <span>incentive</span><select data-ans="A" aria-label="incentive"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+        </div>
+        <div class="qbar"><button class="btn check" type="button">Check matches</button><span class="score"></span></div>
+      </div>
+    </div>
+    <p class="hyb"><b>Hybrid:</b> Individual task with self-check. Then the teacher calls on one in-room and one online student to use “nuanced” and “reliant on” in a sentence about their own study habits.</p>
+  </article>
+
+  <article class="act" id="a1d">
+    <div class="act-h"><span class="code">1D</span><h3>Read: what 5,034 students said about AI and college</h3><span class="time">20 min</span></div>
+    <div class="reading">
+      <h4>Mostly satisfied — with one big exception</h4>
+      <p>Each year, Inside Higher Ed’s <i>Student Voice</i> survey asks US undergraduates about college life. In October 2026, 5,034 students from 310 mostly public two- and four-year colleges took part. Overall, students are positive: 81% rate the quality of their education as good or excellent, and about three in four say they trust their own college to act with integrity and care about their well-being. However, confidence drops sharply on cost. Only around a quarter are very confident that their college is taking real steps to keep education affordable.</p>
+      <h4>AI: a helper and a worry</h4>
+      <p>About eight in ten students now use generative or agentic AI routinely. Asked how AI has changed their approach to college (they could choose up to three answers), 34% said it helps them study more efficiently and 33% said it makes them more confident with difficult concepts. Another 30% said they are less reliant on professors or tutoring centers. The writer points out that this can cut both ways: help is easier to get, but students may lose valuable contact with real people. There are clearer downsides too. A quarter of students have changed the way they write to avoid being falsely flagged by AI detectors, and 16% feel they depend on AI too much to think or write on their own.</p>
+      <h4>What “responsible AI” means to students</h4>
+      <p>Students’ views are nuanced. For 65%, responsible AI means helping them learn rather than doing the work for them, and 60% want transparency about when and how AI is used. Tina Austin, an AI-literacy researcher at UCLA, says students care deeply about whether they actually learned something. In her view, protecting learning does not mean abstaining from AI; instead, teachers should plan some AI-free moments on purpose. Trust is a problem on both sides. In a separate survey of 1,665 faculty members, 88% said AI had damaged their confidence that student work is authentic. Meanwhile, students at Eastern Illinois University started a petition asking professors to disclose their own AI use.</p>
+      <h4>Old barriers persist</h4>
+      <p>Despite the attention on AI, the biggest barriers to success are familiar. Mental health challenges such as stress and anxiety top the list (41%), followed by financial pressure (37%). Six in ten students went without at least one essential, such as food or transportation, in the past year because of money. Only 11% say they face no significant barriers. Many students also do not know what help exists: just 21% say their college offers emergency financial aid, while 62% are not sure. When struggling, most students (68%) would turn to family or friends outside college; only 22% would go to a faculty member.</p>
+    </div>
+    <p class="note">Adapted and summarized for this class from Flaherty (2026). The numbers are from the original article.</p>
+
+    <div class="quiz" style="margin-top:10px">
+      <div class="q" data-ans="b"><p class="qt">1. What is the main idea of the article?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="r1-1" value="a">AI has solved most of students’ problems.</label>
+          <label class="opt"><input type="radio" name="r1-1" value="b">Students are mostly satisfied, but AI brings new worries and older problems remain.</label>
+          <label class="opt"><input type="radio" name="r1-1" value="c">Most students want colleges to ban AI.</label>
+          <label class="opt"><input type="radio" name="r1-1" value="d">Students no longer trust their colleges.</label>
+        </div>
+        <p class="exp">The article balances good news (81% satisfied), AI’s mixed effects, and familiar barriers such as mental health and money.</p></div>
+      <div class="q" data-ans="c"><p class="qt">2. Why does the writer say relying less on professors “can cut both ways”?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="r1-2" value="a">Because professors dislike AI.</label>
+          <label class="opt"><input type="radio" name="r1-2" value="b">Because students pay twice for tutoring.</label>
+          <label class="opt"><input type="radio" name="r1-2" value="c">Help is easier to get, but students may lose human contact.</label>
+          <label class="opt"><input type="radio" name="r1-2" value="d">Because the survey numbers are wrong.</label>
+        </div>
+        <p class="exp">“Cut both ways” = it has a positive and a negative side.</p></div>
+      <div class="q" data-ans="a"><p class="qt">3. What did a quarter of students say they have done?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="r1-3" value="a">Changed how they write so AI detectors don’t wrongly flag them.</label>
+          <label class="opt"><input type="radio" name="r1-3" value="b">Stopped using AI completely.</label>
+          <label class="opt"><input type="radio" name="r1-3" value="c">Been caught cheating with AI.</label>
+          <label class="opt"><input type="radio" name="r1-3" value="d">Asked professors to use AI more.</label>
+        </div>
+        <p class="exp">25% changed their writing to avoid being <i>falsely</i> flagged — they were not cheating.</p></div>
+      <div class="q" data-ans="d"><p class="qt">4. According to Tina Austin, how can teachers protect learning?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="r1-4" value="a">By banning AI in all classes.</label>
+          <label class="opt"><input type="radio" name="r1-4" value="b">By using more AI detectors.</label>
+          <label class="opt"><input type="radio" name="r1-4" value="c">By letting AI do the routine work.</label>
+          <label class="opt"><input type="radio" name="r1-4" value="d">By planning some AI-free moments, without avoiding AI completely.</label>
+        </div>
+        <p class="exp">Austin rejects abstaining from AI; she suggests building in AI-free moments on purpose — a nuanced position.</p></div>
+      <div class="q" data-ans="b"><p class="qt">5. What do the faculty survey and the Eastern Illinois petition show together?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="r1-5" value="a">Only professors have trust problems.</label>
+          <label class="opt"><input type="radio" name="r1-5" value="b">Trust concerns about AI go both ways — teachers and students.</label>
+          <label class="opt"><input type="radio" name="r1-5" value="c">Students want professors to stop teaching.</label>
+          <label class="opt"><input type="radio" name="r1-5" value="d">AI detectors work well.</label>
+        </div>
+        <p class="exp">Professors doubt the authenticity of student work, and students want professors to disclose their AI use.</p></div>
+      <div class="q" data-ans="c"><p class="qt">6. Which barrier do students mention most often?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="r1-6" value="a">Using AI too much</label>
+          <label class="opt"><input type="radio" name="r1-6" value="b">Financial pressure</label>
+          <label class="opt"><input type="radio" name="r1-6" value="c">Mental health challenges</label>
+          <label class="opt"><input type="radio" name="r1-6" value="d">Lack of academic preparation</label>
+        </div>
+        <p class="exp">Mental health (41%) is first; financial pressure (37%) is a close second.</p></div>
+      <div class="qbar"><button class="btn check" type="button">Check answers</button><span class="score"></span></div>
+    </div>
+    <p class="hyb"><b>Hybrid:</b> Read silently (10 min); the teacher shares the text on screen for online students who prefer a larger view. Answer the questions alone, then compare with a partner (online students in pairs in breakout rooms) before checking.</p>
+  </article>
+
+  <div class="g2">
+  <article class="act" id="a1e">
+    <div class="act-h"><span class="code">1E</span><h3>One-sided or nuanced?</h3><span class="time">10 min</span></div>
+    <p class="inst">A <b>nuanced</b> statement shows more than one side, or limits its claim. Label each sentence.</p>
+    <div class="quiz">
+      <ol class="gaps" style="grid-template-columns:1fr;padding-left:20px">
+        <li>AI is introducing new anxieties, but it is also empowering some students. <select data-ans="N" aria-label="Sentence 1"><option value="">choose</option><option value="N">nuanced</option><option value="O">one-sided</option></select></li>
+        <li>AI is ruining students’ ability to think for themselves. <select data-ans="O" aria-label="Sentence 2"><option value="">choose</option><option value="N">nuanced</option><option value="O">one-sided</option></select></li>
+        <li>Relying less on professors can help students get support faster, although it may reduce valuable human contact. <select data-ans="N" aria-label="Sentence 3"><option value="">choose</option><option value="N">nuanced</option><option value="O">one-sided</option></select></li>
+        <li>Colleges are doing a great job, since 81% of students rate their education as good or excellent. <select data-ans="O" aria-label="Sentence 4"><option value="">choose</option><option value="N">nuanced</option><option value="O">one-sided</option></select></li>
+        <li>Students rate their education highly; nevertheless, few believe their college is keeping it affordable. <select data-ans="N" aria-label="Sentence 5"><option value="">choose</option><option value="N">nuanced</option><option value="O">one-sided</option></select></li>
+        <li>Students only use AI to avoid doing their homework. <select data-ans="O" aria-label="Sentence 6"><option value="">choose</option><option value="N">nuanced</option><option value="O">one-sided</option></select></li>
+      </ol>
+      <div class="qbar"><button class="btn check" type="button">Check labels</button><span class="score"></span></div>
+    </div>
+    <label class="fl" for="e-rw">Rewrite sentence 2 or 6 so that it is nuanced.</label>
+    <textarea id="e-rw"></textarea>
+    <button class="btn ghost" type="button" data-reveal="m1e">Show a model</button>
+    <div class="model" id="m1e">Model (2): “Relying on AI for every task may weaken some students’ ability to think independently, although, used carefully, it can also help them understand difficult ideas.”</div>
+    <p class="hyb"><b>Hybrid:</b> Pairs compare labels (online pairs in breakout rooms). Two volunteers — one online, one in-room — read their rewrite aloud.</p>
+  </article>
+
+  <article class="act" id="a1f">
+    <div class="act-h"><span class="code">1F</span><h3>Data detective</h3><span class="time">8 min</span></div>
+    <p class="inst">Look closely at how the <i>original</i> article reports its numbers (Week 4 skills).</p>
+    <div class="quiz">
+      <div class="q" data-ans="c"><p class="qt">1. Near the top, the original article says 24% are highly confident about affordability; later it says 25%. Best response?</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="d1" value="a">Ignore it — 1% doesn’t matter.</label>
+          <label class="opt"><input type="radio" name="d1" value="b">Use whichever number helps your argument.</label>
+          <label class="opt"><input type="radio" name="d1" value="c">Notice it, check the original data, and write “about a quarter” until you can confirm.</label>
+          <label class="opt"><input type="radio" name="d1" value="d">Decide the whole survey is unreliable.</label>
+        </div>
+        <p class="exp">The difference may come from rounding or slightly different wording (“highly” vs. “very or extremely confident”). Careful writers notice, check and hedge.</p></div>
+      <div class="q" data-ans="b"><p class="qt">2. The article says “nearly half of students (53 percent)” feel very well served by class schedules. Accurate?</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="d2" value="a">Yes — 53% is close to 50%.</label>
+          <label class="opt"><input type="radio" name="d2" value="b">No — 53% is more than half; “just over half” is accurate.</label>
+          <label class="opt"><input type="radio" name="d2" value="c">Yes — surveys are never exact.</label>
+        </div>
+        <p class="exp">“Nearly” means “almost but not quite”. 53% is already over half.</p></div>
+      <div class="q" data-ans="a"><p class="qt">3. 34% + 33% + 30% + 25%… add up to more than 100%. Why?</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="d3" value="a">Students could choose up to three answers.</label>
+          <label class="opt"><input type="radio" name="d3" value="b">The writer made a calculation error.</label>
+          <label class="opt"><input type="radio" name="d3" value="c">Some students answered twice by accident.</label>
+        </div>
+        <p class="exp">In “choose up to three” questions, percentages don’t have to total 100%.</p></div>
+      <div class="q" data-ans="c"><p class="qt">4. 30% say they rely less on professors because of AI. Which conclusion is fair?</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="d4" value="a">AI causes students to avoid professors.</label>
+          <label class="opt"><input type="radio" name="d4" value="b">70% of students rely more on professors.</label>
+          <label class="opt"><input type="radio" name="d4" value="c">Some students report relying less on professors — which may be good or bad.</label>
+        </div>
+        <p class="exp">A survey shows what students report, not causes; and the other 70% didn’t choose this option — that doesn’t mean they rely <i>more</i>.</p></div>
+      <div class="qbar"><button class="btn check" type="button">Check answers</button><span class="score"></span></div>
+    </div>
+    <p class="hyb"><b>Hybrid:</b> Individual, then whole-class check. Online students vote 1–4 answers in the chat before the teacher reveals.</p>
+  </article>
+  </div>
+
+  <div class="stage st-a"><span class="pill">Activate</span><span class="rule"></span><span class="time">35 min</span></div>
+
+  <article class="act" id="a1g">
+    <div class="act-h"><span class="code">1G</span><h3>Thesis lab: make it nuanced, then hedge it</h3><span class="time">20 min</span></div>
+    <div class="g2">
+      <div>
+        <div class="box">
+          <h4>A nuanced thesis = clear position + a limit or condition + a reason</h4>
+          <p><b>Although / While</b> [the other side], [your position] <b>because / since</b> [reason].</p>
+          <p>Useful limits: <i>in most cases · provided that · to some extent · for many students · as long as</i></p>
+        </div>
+        <table class="tbl">
+          <tr><th>Weak thesis</th><th>Why?</th></tr>
+          <tr><td class="bad">AI is a big topic in education.</td><td>A topic, not a claim</td></tr>
+          <tr><td class="bad">AI should be banned because it is cheating.</td><td>Too absolute; ignores other side</td></tr>
+          <tr><td class="bad">AI has good and bad points.</td><td>No clear position</td></tr>
+        </table>
+        <div class="box" style="margin-top:10px">
+          <h4>Hedging: say only what the evidence supports</h4>
+          <div class="phrases"><span>arguably</span><span>may / might</span><span>tends to</span><span>in many cases</span><span>to some extent</span><span>it seems that</span><span>is likely to</span></div>
+        </div>
+      </div>
+      <div class="quiz">
+        <div class="q" data-ans="c"><p class="qt">1. Best thesis: Should colleges allow AI for coursework?</p>
+          <div class="opts one">
+            <label class="opt"><input type="radio" name="t1" value="a">AI is an important topic in education today.</label>
+            <label class="opt"><input type="radio" name="t1" value="b">Colleges must ban AI because using it is always cheating.</label>
+            <label class="opt"><input type="radio" name="t1" value="c">Although AI can weaken independent thinking, colleges should allow it in most courses, provided that students learn when and how to use it openly.</label>
+            <label class="opt"><input type="radio" name="t1" value="d">AI is good and bad.</label>
+          </div>
+          <p class="exp">It takes a position, limits it (“most courses”, “provided that”) and recognizes the other side.</p></div>
+        <div class="q" data-ans="b"><p class="qt">2. Best thesis: Should colleges spend more on mental health support?</p>
+          <div class="opts one">
+            <label class="opt"><input type="radio" name="t2" value="a">Mental health is very important for everyone.</label>
+            <label class="opt"><input type="radio" name="t2" value="b">While counseling alone cannot fix students’ money problems, colleges should arguably expand mental health services, since stress and anxiety are the barrier students report most.</label>
+            <label class="opt"><input type="radio" name="t2" value="c">Colleges should spend all their money on mental health.</label>
+            <label class="opt"><input type="radio" name="t2" value="d">In this essay I will talk about mental health.</label>
+          </div>
+          <p class="exp">Concession (“While…”), hedge (“arguably”), position and evidence-based reason.</p></div>
+        <div class="q" data-ans="b"><p class="qt">3. Main problem with: “Social media destroys every student’s social life.”</p>
+          <div class="opts one">
+            <label class="opt"><input type="radio" name="t3" value="a">It is too long.</label>
+            <label class="opt"><input type="radio" name="t3" value="b">It is too absolute — “destroys” and “every” ignore exceptions.</label>
+            <label class="opt"><input type="radio" name="t3" value="c">It doesn’t mention AI.</label>
+          </div>
+          <p class="exp">Absolute words (every, always, never, destroys) are easy to attack. You’ll check the evidence on this topic in Lesson 2.</p></div>
+        <div class="qbar"><button class="btn check" type="button">Check answers</button><span class="score"></span></div>
+      </div>
+    </div>
+    <p class="inst" style="margin-top:12px"><b>Hedge it.</b> Rewrite each over-confident claim so it matches the evidence in 1D.</p>
+    <div class="g3">
+      <div class="item"><p>a) “AI makes students lazy.”</p><textarea aria-label="Hedge a"></textarea></div>
+      <div class="item"><p>b) “Professors don’t trust students anymore.”</p><textarea aria-label="Hedge b"></textarea></div>
+      <div class="item"><p>c) “Colleges don’t care about affordability.”</p><textarea aria-label="Hedge c"></textarea></div>
+    </div>
+    <button class="btn ghost" type="button" data-reveal="m1g">Show models</button>
+    <div class="model" id="m1g">a) In some cases, relying on AI <b>may</b> make students less willing to think for themselves; 16% of students admitted this.<br>b) Many professors <b>arguably</b> trust student work less than before: 88% in one survey said AI had damaged their confidence in its authenticity.<br>c) Students <b>seem to</b> doubt that colleges are doing enough on cost, as only about a quarter are very confident about their college’s efforts.</div>
+    <p class="hyb"><b>Hybrid:</b> Quiz alone; hedging in pairs (online pairs in breakout rooms, in-room pairs side by side). Each pair posts its best hedged sentence in the chat so the whole class sees all answers.</p>
+  </article>
+
+  <article class="act" id="a1h">
+    <div class="act-h"><span class="code">1H</span><h3>Seminar circle: Should every course include AI-free moments?</h3><span class="time">15 min</span></div>
+    <div class="g2">
+      <div>
+        <ol class="steps">
+          <li><b>Write (2 min):</b> your nuanced position, using the thesis formula.</li>
+          <li><b>Round 1 (4 min):</b> each person speaks for 45 seconds. No interruptions.</li>
+          <li><b>Round 2 (5 min):</b> respond to one person. Concede something, then disagree or add.</li>
+          <li><b>Agree (4 min):</b> choose your group’s most nuanced thesis and share it with the class.</li>
+        </ol>
+        <p style="margin:0 0 4px"><b>Roles:</b> timekeeper · note-taker · reporter · (4th person: “nuance checker” — catches absolute words)</p>
+        <div class="phrases"><span>I see your point that…, but…</span><span>Granted, … (Week 7)</span><span>I partly agree; however,…</span><span>Arguably,…</span><span>That depends on…</span></div>
+      </div>
+      <div>
+        <label class="fl" for="s-pos">My position</label><textarea id="s-pos"></textarea>
+        <label class="fl" for="s-con">A classmate’s point I can concede</label><input type="text" id="s-con">
+        <label class="fl" for="s-reb">My response to it</label><input type="text" id="s-reb">
+        <label class="fl" for="s-best">Our group’s best thesis</label><textarea id="s-best"></textarea>
+      </div>
+    </div>
+    <p class="hyb"><b>Hybrid:</b> In-room groups of 3–4; online students form their own breakout groups with the same roles (the reporter unmutes to share). For a mixed group, one in-room student joins the call on a laptop with headphones. The teacher visits online rooms during Round 2.</p>
+  </article>
+</section>
+<section class="breakblk" id="brk">
+  <h2>Break · 30 minutes</h2>
+  <p>Stretch, refill, reset. A small experiment for Lesson 2: <b>notice how many times you pick up your phone</b> during the break. You don’t have to tell anyone the number.</p>
+</section>
+
+<!-- ===================== LESSON 2 ===================== -->
+<section class="lesson" id="l2">
+  <div class="lesson-h"><span class="ln">Lesson 2 · 100 min</span><h2>Topic 2: Logged on, left out? Student well-being in the digital age</h2></div>
+
+  <div class="stage st-e"><span class="pill">Engage</span><span class="rule"></span><span class="time">15 min</span></div>
+
+  <div class="g2">
+  <article class="act" id="a2a">
+    <div class="act-h"><span class="code">2A</span><h3>Four corners</h3><span class="time">7 min</span></div>
+    <p class="inst">“Our school should hold a one-week <b>unplugged</b> challenge every term: fewer screens, more face-to-face time.” Choose your corner.</p>
+    <div class="corners" role="radiogroup" aria-label="Four corners">
+      <label><input type="radio" name="fc" value="A"><span><b>A</b>Yes — I’d join right away.</span></label>
+      <label><input type="radio" name="fc" value="B"><span><b>B</b>Yes, but only for some things (meals, some classes).</span></label>
+      <label><input type="radio" name="fc" value="C"><span><b>C</b>Nice idea, but not realistic for me.</span></label>
+      <label><input type="radio" name="fc" value="D"><span><b>D</b>No — technology is essential for my studies and life.</span></label>
+    </div>
+    <label class="fl" for="fc-why">Because…</label><input type="text" id="fc-why">
+    <p class="hyb"><b>Hybrid:</b> In-room students stand in a corner of the room; online students type their letter in the chat. The teacher pairs an in-room and an online student from <i>different</i> corners to explain their choice to each other in front of the class.</p>
+  </article>
+
+  <article class="act" id="a2b">
+    <div class="act-h"><span class="code">2B</span><h3>Predict and rank</h3><span class="time">8 min</span></div>
+    <p class="inst">Today’s article describes five digital challenges for college students. Rank them <b>before</b> reading (1 = most serious). You’ll rank again after 2D.</p>
+    <table class="tbl rank">
+      <tr><th>Challenge</th><th>Before</th><th>After 2D</th></tr>
+      <tr><td>Social media use and loneliness</td><td><select aria-label="Before 1"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select aria-label="After 1"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+      <tr><td>Heavy internet use among young men</td><td><select aria-label="Before 2"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select aria-label="After 2"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+      <tr><td>Using AI chatbots for emotional support</td><td><select aria-label="Before 3"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select aria-label="After 3"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+      <tr><td>Online betting (sports, prediction markets)</td><td><select aria-label="Before 4"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select aria-label="After 4"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+      <tr><td>Too little face-to-face time</td><td><select aria-label="Before 5"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select aria-label="After 5"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></td></tr>
+    </table>
+    <p class="hyb"><b>Hybrid:</b> Teacher runs a quick poll (hands up in the room, chat numbers online): “Which did you rank number 1?”</p>
+  </article>
+  </div>
+
+  <div class="stage st-s"><span class="pill">Study</span><span class="rule"></span><span class="time">50 min</span></div>
+
+  <article class="act" id="a2c">
+    <div class="act-h"><span class="code">2C</span><h3>Source and vocabulary (new words + recycled from Lesson 1)</h3><span class="time">10 min</span></div>
+    <div class="g2">
+      <dl class="src">
+        <dt>Title</dt><dd><a href="https://www.google.com/search?q=site%3Ainsidehighered.com+%225+Challenges+to+Student+Well-Being+in+the+Digital+Age%22" target="_blank" rel="noopener">5 Challenges to Student Well-Being in the Digital Age</a></dd>
+        <dt>Writer</dt><dd>Joshua Bay</dd>
+        <dt>Outlet</dt><dd>Inside Higher Ed</dd>
+        <dt>Date</dt><dd>3 November 2026</dd>
+        <dt>Type</dt><dd>Roundup: it summarizes several earlier reports and studies</dd>
+      </dl>
+      <div>
+        <label class="fl" for="c2-cred" style="margin-top:0">This article <i>summarizes</i> other research. Before you quote one of its numbers in an essay, what should you check?</label>
+        <textarea id="c2-cred"></textarea>
+        <button class="btn ghost" type="button" data-reveal="m2c">Show a model</button>
+        <div class="model" id="m2c">Find the original study if possible; check who did it, the sample size and ages, how it measured things, and the date. Then cite both: “A University of Cincinnati study, reported by Bay (2026), found…”</div>
+      </div>
+    </div>
+    <div class="gloss" style="margin-top:12px">
+      <div><b>isolation</b> (n.) being alone or separated from others</div>
+      <div><b>excessive</b> (adj.) more than is reasonable or healthy</div>
+      <div><b>proactive</b> (adj.) acting early to prevent problems</div>
+      <div><b>compound</b> (v.) to make a problem worse by adding to it</div>
+      <div><b>wagering</b> (n.) betting money on a result</div>
+      <div><b>counterproductive</b> (adj.) having the opposite effect to the one you want</div>
+      <div><b>intentionally</b> (adv.) on purpose, after careful thought</div>
+      <div><b>one-size-fits-all</b> (adj.) meant to suit everyone, so often suiting no one well</div>
+    </div>
+    <div class="quiz" style="margin-top:12px">
+      <p class="inst" style="margin-bottom:4px">Complete the sentences. Each word is used once. <span class="note">(Blue = recycled from Lesson 1.)</span></p>
+      <div class="bank" aria-hidden="true"><span>isolation</span><span>excessive</span><span>proactive</span><span>compound</span><span>wagering</span><span>counterproductive</span><span>intentionally</span><span>one-size-fits-all</span><span class="old">barrier</span><span class="old">reliant</span><span class="old">nuanced</span><span class="old">transparency</span></div>
+      <ol class="gaps" id="gapfill">
+        <li>In the Cincinnati study, 16+ hours a week on social media counted as <select data-ans="excessive" class="wb" aria-label="Gap 1"></select> use.</li>
+        <li>You can feel a sense of <select data-ans="isolation" class="wb" aria-label="Gap 2"></select> even when you are connected to hundreds of people online.</li>
+        <li>The researcher wants colleges to be <select data-ans="proactive" class="wb" aria-label="Gap 3"></select>, not wait until students are struggling.</li>
+        <li>Loneliness and long hours online can <select data-ans="compound" class="wb" aria-label="Gap 4"></select> each other, making both worse.</li>
+        <li>Sports betting and prediction markets are forms of digital <select data-ans="wagering" class="wb" aria-label="Gap 5"></select>.</li>
+        <li>Some uses of technology help learning; others are <select data-ans="counterproductive" class="wb" aria-label="Gap 6"></select>.</li>
+        <li>Cornell asks people to use technology more <select data-ans="intentionally" class="wb" aria-label="Gap 7"></select>, choosing when and why.</li>
+        <li>An organizer admits there is no <select data-ans="one-size-fits-all" class="wb" aria-label="Gap 8"></select> solution.</li>
+        <li>Not knowing where to find help on campus is a real <select data-ans="barrier" class="wb" aria-label="Gap 9"></select> for many students.</li>
+        <li>Some young people are becoming <select data-ans="reliant" class="wb" aria-label="Gap 10"></select> on AI chatbots for emotional support.</li>
+        <li>One researcher says the reality of AI use is more <select data-ans="nuanced" class="wb" aria-label="Gap 11"></select> than “hype or fear”.</li>
+        <li>Students want <select data-ans="transparency" class="wb" aria-label="Gap 12"></select> about when their professors use AI.</li>
+      </ol>
+      <div class="qbar"><button class="btn check" type="button">Check answers</button><span class="score"></span></div>
+    </div>
+    <p class="hyb"><b>Hybrid:</b> Individual with self-check; then the teacher nominates alternately in-room and online students to read a completed sentence aloud.</p>
+  </article>
+
+  <article class="act" id="a2d">
+    <div class="act-h"><span class="code">2D</span><h3>Jigsaw reading: five challenges, five expert groups</h3><span class="time">18 min</span></div>
+    <ol class="steps">
+      <li><b>Read your card (4 min).</b> Your teacher gives your group one card (A–E). Complete your row in the table.</li>
+      <li><b>Report (7 min).</b> Each group’s reporter explains its card in about one minute. Complete the other rows while you listen.</li>
+      <li><b>Check (7 min).</b> Answer the quick quiz, then re-rank the challenges in 2B.</li>
+    </ol>
+    <div class="cards">
+      <div class="card"><h4>A · Social media and loneliness</h4><p>A University of Cincinnati study used survey data from nearly 65,000 students aged 18–24 at more than 120 colleges. It suggests that more than half of college students may feel lonely. Loneliness was measured by asking how often students felt left out, lacked companionship or felt isolated. Students who spent 16–20 hours a week on social media were 19% more likely to report loneliness than non-users; for those spending 30+ hours, it was 38% more likely. About 13% were “excessive” users (16+ hours a week). The lead researcher, Madelyn Hill (now at Ohio University), wants colleges to be more proactive: run education campaigns and encourage time limits and in-person connection.</p></div>
+      <div class="card"><h4>B · Young men online</h4><p>Student success staff are especially worried about young men, who are less likely than women to seek mental health support. At a two-day Symposium on Young American Men in Washington, D.C., in September, researchers and lawmakers discussed falling college enrollment, mental health, technology use and economic opportunity — and how these problems connect. Survey research presented there found that more than half of men aged 18–30 spend over five hours online every day. Businessman and commentator Andrew Yang warned that isolation and heavy internet use can compound each other, with too many young men staying at home and going down “internet rabbit holes”. He called it one of the biggest challenges of our time.</p></div>
+      <div class="card"><h4>C · AI as emotional support</h4><p>Some students now open up to AI chatbots instead of people. The Rithm Project, a nonprofit focused on human connection in the age of AI, surveyed nearly 2,400 people aged 13–24, including more than 500 aged 18–24. About one in three were using AI for emotional or relationship support, or talking to an AI character. Its research leader, Alison Lee, says one in three is not a majority, but it is not an insignificant number either. She argues that the reality is more nuanced than the usual mix of hype and fear, and that colleges are still trying to understand what it means for them.</p></div>
+      <div class="card"><h4>D · Digital betting</h4><p>Online sports betting and prediction markets have grown fast, and so has their advertising. In the Student Voice survey, 15% of students said they had placed digital bets since starting college — rising to 25% among men. Yet only 11% of student success administrators said their college sees digital wagering as a growing mental health or financial crisis. Many students see it differently: nearly half of male students and a third of female students at least somewhat agree their college is not dealing with it adequately. Jhenai Chandler of NASPA, a student affairs association, says betting should be part of campus conversations about prevention, mental health and financial wellness.</p></div>
+      <div class="card"><h4>E · Unplugging to connect</h4><p>In September, Cornell University ran <i>Cornell Unplugged</i>, a week encouraging students and staff to use less technology and meet face to face — for example, putting devices away during meals, attending in-person events and spending time outdoors. Professors were invited to try tech-free or tech-light class activities. The week also asked people to think about the environmental costs of computing and AI. Organizer Steven Jackson stresses that there is no one-size-fits-all answer: technology has many essential uses, and the goal is to discuss where it helps learning and where it becomes counterproductive.</p></div>
+    </div>
+    <p class="note">Cards adapted and summarized from Bay (2026); figures as reported in the original article.</p>
+    <table class="tbl jig" style="margin-top:10px">
+      <tr><th>Card</th><th>Main point</th><th>Key evidence (number + who found it)</th><th>A question you’d ask the researcher</th></tr>
+      <tr><td>A</td><td><textarea aria-label="A main point"></textarea></td><td><textarea aria-label="A evidence"></textarea></td><td><textarea aria-label="A question"></textarea></td></tr>
+      <tr><td>B</td><td><textarea aria-label="B main point"></textarea></td><td><textarea aria-label="B evidence"></textarea></td><td><textarea aria-label="B question"></textarea></td></tr>
+      <tr><td>C</td><td><textarea aria-label="C main point"></textarea></td><td><textarea aria-label="C evidence"></textarea></td><td><textarea aria-label="C question"></textarea></td></tr>
+      <tr><td>D</td><td><textarea aria-label="D main point"></textarea></td><td><textarea aria-label="D evidence"></textarea></td><td><textarea aria-label="D question"></textarea></td></tr>
+      <tr><td>E</td><td><textarea aria-label="E main point"></textarea></td><td><textarea aria-label="E evidence"></textarea></td><td><textarea aria-label="E question"></textarea></td></tr>
+    </table>
+    <div class="quiz" style="margin-top:10px">
+      <div class="q" data-ans="b"><p class="qt">A. What did the Cincinnati study find?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="j1" value="a">Social media causes loneliness in 38% of students.</label>
+          <label class="opt"><input type="radio" name="j1" value="b">Heavier social media users were more likely to report feeling lonely.</label>
+          <label class="opt"><input type="radio" name="j1" value="c">Students who avoid social media are never lonely.</label>
+          <label class="opt"><input type="radio" name="j1" value="d">Most students spend 30+ hours a week on social media.</label>
+        </div>
+        <p class="exp">The study found a link (more use, more reported loneliness). We look at “38%” more closely in 2E.</p></div>
+      <div class="q" data-ans="a"><p class="qt">B. Why are staff especially worried about young men?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="j2" value="a">They seek mental health support less, and many spend long hours online.</label>
+          <label class="opt"><input type="radio" name="j2" value="b">They bet more than any other group.</label>
+          <label class="opt"><input type="radio" name="j2" value="c">They use AI chatbots more than women.</label>
+          <label class="opt"><input type="radio" name="j2" value="d">They refuse to go to college.</label>
+        </div>
+        <p class="exp">Card B: less likely to seek support + over half of men 18–30 online 5+ hours a day.</p></div>
+      <div class="q" data-ans="d"><p class="qt">C. What is Alison Lee’s view of AI emotional support?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="j3" value="a">It is dangerous and should be banned.</label>
+          <label class="opt"><input type="radio" name="j3" value="b">Almost all young people use it.</label>
+          <label class="opt"><input type="radio" name="j3" value="c">It is a perfect replacement for counselors.</label>
+          <label class="opt"><input type="radio" name="j3" value="d">It involves a significant minority, and the reality is more nuanced than hype or fear.</label>
+        </div>
+        <p class="exp">“Not a majority, but not insignificant” — a hedged, nuanced position.</p></div>
+      <div class="q" data-ans="c"><p class="qt">D. Which shows a gap between students and administrators?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="j4" value="a">15% of students have bet online.</label>
+          <label class="opt"><input type="radio" name="j4" value="b">Betting companies advertise on social media.</label>
+          <label class="opt"><input type="radio" name="j4" value="c">Only 11% of administrators see a growing crisis, but many students think their college isn’t doing enough.</label>
+          <label class="opt"><input type="radio" name="j4" value="d">Men bet more than women.</label>
+        </div>
+        <p class="exp">The two groups see the size of the problem differently.</p></div>
+      <div class="q" data-ans="b"><p class="qt">E. What is the main aim of Cornell Unplugged?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="j5" value="a">To ban phones on campus.</label>
+          <label class="opt"><input type="radio" name="j5" value="b">To get people thinking about when technology helps and when it harms.</label>
+          <label class="opt"><input type="radio" name="j5" value="c">To replace all online classes.</label>
+          <label class="opt"><input type="radio" name="j5" value="d">To sell new devices.</label>
+        </div>
+        <p class="exp">Jackson: no one-size-fits-all answer — the goal is a discussion, not a ban.</p></div>
+      <div class="qbar"><button class="btn check" type="button">Check answers</button><span class="score"></span></div>
+    </div>
+    <p class="hyb"><b>Hybrid:</b> Online students form one or two expert groups (e.g., cards D and E) in breakout rooms and choose a reporter who unmutes in Step 2. In-room groups take the other cards. Everyone completes the full table, so no one depends on being in the room.</p>
+  </article>
+
+  <div class="g2">
+  <article class="act" id="a2e">
+    <div class="act-h"><span class="code">2E</span><h3>Linked to ≠ caused by</h3><span class="time">8 min</span></div>
+    <p class="inst">Recycle Week 4: be careful how you report Card A in your essay.</p>
+    <div class="quiz">
+      <div class="q" data-ans="b"><p class="qt">1. Which sentence reports the study accurately?</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="e1" value="a">Social media causes loneliness.</label>
+          <label class="opt"><input type="radio" name="e1" value="b">Heavy social media use is associated with a higher chance of reporting loneliness.</label>
+          <label class="opt"><input type="radio" name="e1" value="c">Students who quit social media will stop feeling lonely.</label>
+        </div>
+        <p class="exp">The study shows a correlation. “Is associated with / is linked with” is the correct hedging language.</p></div>
+      <div class="q" data-ans="c"><p class="qt">2. “30+ hour users were 38% more likely to report feeling lonely” means…</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="e2" value="a">38% of heavy users are lonely.</label>
+          <label class="opt"><input type="radio" name="e2" value="b">38% of all students use social media 30+ hours.</label>
+          <label class="opt"><input type="radio" name="e2" value="c">Compared with non-users, their chance of reporting loneliness was 38% higher.</label>
+        </div>
+        <p class="exp">“% more likely” is a comparison between groups, not the share of people who are lonely.</p></div>
+      <div class="q" data-ans="a"><p class="qt">3. Which is a possible alternative explanation?</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="e3" value="a">Students who already feel lonely may spend more time on social media.</label>
+          <label class="opt"><input type="radio" name="e3" value="b">The researchers invented the data.</label>
+          <label class="opt"><input type="radio" name="e3" value="c">Loneliness is not a real problem.</label>
+        </div>
+        <p class="exp">The cause could run the other way (reverse causation).</p></div>
+      <div class="q" data-ans="b"><p class="qt">4. Loneliness was measured by asking students about their feelings. What limit does this create?</p>
+        <div class="opts one">
+          <label class="opt"><input type="radio" name="e4" value="a">None — feelings are easy to measure.</label>
+          <label class="opt"><input type="radio" name="e4" value="b">Results depend on how honestly and accurately students describe themselves.</label>
+          <label class="opt"><input type="radio" name="e4" value="c">The sample was too small.</label>
+        </div>
+        <p class="exp">Self-reported data is useful but imperfect. (With almost 65,000 students, sample size is not the problem here.)</p></div>
+      <div class="qbar"><button class="btn check" type="button">Check answers</button><span class="score"></span></div>
+    </div>
+    <p class="hyb"><b>Hybrid:</b> Pairs discuss each question for 1 minute (online pairs in breakout rooms), then check.</p>
+  </article>
+
+  <article class="act" id="a2f">
+    <div class="act-h"><span class="code">2F</span><h3>Concede and rebut with cohesion</h3><span class="time">14 min</span></div>
+    <table class="tbl">
+      <tr><th>Concede (show the other side)</th><th>Rebut (return to your claim)</th></tr>
+      <tr><td>Admittedly, … · Granted, … · While it is true that …, · Although …, · …, albeit + adjective</td><td>Nevertheless, … · Even so, … · However, … · This does not mean that …</td></tr>
+    </table>
+    <div class="box" style="margin-top:8px">
+      <h4>Grammar watch</h4>
+      <p><b>albeit</b> + adjective/phrase: <span class="good">a useful, albeit limited, tool</span> — <span class="bad">✗ albeit it is limited</span></p>
+      <p><b>Nevertheless</b> starts a new sentence (or follows a semicolon): <span class="good">It is limited. Nevertheless, it helps.</span></p>
+      <p><b>Although</b> + clause — never with <i>but</i>: <span class="bad">✗ Although it helps, but…</span></p>
+    </div>
+    <div class="quiz">
+      <ol class="gaps" style="grid-template-columns:1fr;padding-left:20px">
+        <li>AI tutors are a useful, <select data-ans="albeit" aria-label="Connector 1"><option value="">choose</option><option>albeit</option><option>nevertheless</option><option>although</option></select> limited, form of support.</li>
+        <li><select data-ans="Although" aria-label="Connector 2"><option value="">choose</option><option>Although</option><option>Nevertheless</option><option>Albeit</option></select> online betting is legal in many states, it can cause serious money problems.</li>
+        <li>Technology has many essential uses in class. <select data-ans="Nevertheless" aria-label="Connector 3"><option value="">choose</option><option>Nevertheless</option><option>Albeit</option><option>Although</option></select>, Cornell asks when students might be better off without it.</li>
+        <li><select data-ans="While it is true" aria-label="Connector 4"><option value="">choose</option><option>While it is true</option><option>Albeit</option><option>Nevertheless</option></select> that chatbots are available 24/7, they cannot replace a trained counselor.</li>
+        <li>Heavy social media use is linked with loneliness. <select data-ans="However" aria-label="Connector 5"><option value="">choose</option><option>However</option><option>Albeit</option><option>Although</option></select>, this does not prove that social media causes it.</li>
+      </ol>
+      <div class="qbar"><button class="btn check" type="button">Check answers</button><span class="score"></span></div>
+    </div>
+    <p class="inst" style="margin-top:8px"><b>Build it.</b> Write a concession + rebuttal (2 sentences).</p>
+    <div class="item"><p>a) Other side: “AI chatbots can support students at any time of day.” <i>Your claim:</i> colleges should still invest in human counselors.</p><textarea aria-label="Build a"></textarea></div>
+    <div class="item"><p>b) Other side: “Students are adults and can manage their own screen time.” <i>Your claim:</i> colleges should run unplugged weeks.</p><textarea aria-label="Build b"></textarea></div>
+    <button class="btn ghost" type="button" data-reveal="m2f">Show models</button>
+    <div class="model" id="m2f">a) <b>Admittedly,</b> AI chatbots are available at any hour, which matters for students who struggle late at night. <b>Nevertheless,</b> they cannot notice warning signs the way a trained counselor can, so colleges should still invest in human support.<br>b) <b>While it is true that</b> students are adults, many find it hard to change habits alone. An unplugged week, <b>albeit</b> short, gives them a shared reason to try — an invitation, not a rule.</div>
+    <p class="hyb"><b>Hybrid:</b> Gap-fill alone; “Build it” in pairs. Online pairs paste their best answer in the chat; in-room pairs read theirs aloud. The class votes on the most natural one.</p>
+  </article>
+  </div>
+
+  <div class="stage st-a"><span class="pill">Activate</span><span class="rule"></span><span class="time">35 min</span></div>
+
+  <article class="act" id="a2g">
+    <div class="act-h"><span class="code">2G</span><h3>Essay workshop: plan, peer-check, draft (500–600 words)</h3><span class="time">35 min</span></div>
+    <p class="inst">Choose <b>one</b> prompt. Your essay needs a nuanced thesis, two body paragraphs with evidence from at least one of today’s articles, a counterclaim with concession and rebuttal, and a conclusion. Cite your sources: <i>According to Flaherty (2026)…</i> · <i>Bay (2026) reports that…</i></p>
+    <div class="prompts" role="radiogroup" aria-label="Essay prompt">
+      <label><input type="radio" name="ep" value="1"><span><b>1.</b> Colleges should build AI-free moments into every course.</span></label>
+      <label><input type="radio" name="ep" value="2"><span><b>2.</b> Every college should hold a yearly “unplugged” week like Cornell’s.</span></label>
+      <label><input type="radio" name="ep" value="3"><span><b>3.</b> Colleges should pay students (stipends or tuition credits) to take part in campus activities.</span></label>
+    </div>
+    <div class="box" style="margin-top:10px">
+      <h4>Evidence bank</h4>
+      <p><b>Prompt 1:</b> 65% say responsible AI = learning, not doing the work · 16% rely on AI too much · 34% study more efficiently with AI · Austin: plan AI-free moments · 88% of faculty less confident work is authentic (Flaherty).</p>
+      <p><b>Prompt 2:</b> Cincinnati loneliness study · over half of men 18–30 online 5+ hours a day · about 1 in 3 young people use AI for emotional support · Jackson: no one-size-fits-all (Bay).</p>
+      <p><b>Prompt 3:</b> 32% of students haven’t joined any extra- or co-curricular activity since enrolling (66% at community colleges) · 40% say financial incentives would most encourage involvement · 20% prefer more flexible options · 37% name financial pressure as a barrier (Flaherty).</p>
+    </div>
+
+    <h4 style="margin:14px 0 4px">Step 1 · Plan <span class="time">12 min</span></h4>
+    <div class="plan">
+      <div class="full"><label class="fl" for="p-th">Nuanced thesis (Although…, … because…)</label><textarea id="p-th"></textarea></div>
+      <div><label class="fl" for="p-b1">Body 1: point + evidence (cited)</label><textarea id="p-b1"></textarea></div>
+      <div><label class="fl" for="p-b2">Body 2: point + evidence (cited)</label><textarea id="p-b2"></textarea></div>
+      <div><label class="fl" for="p-cc">Counterclaim (the strongest other view)</label><textarea id="p-cc"></textarea></div>
+      <div><label class="fl" for="p-cn">Concession (what is true about it?)</label><textarea id="p-cn"></textarea></div>
+      <div><label class="fl" for="p-rb">Rebuttal (why your claim still stands)</label><textarea id="p-rb"></textarea></div>
+      <div><label class="fl" for="p-cl">Conclusion: final thought or recommendation</label><textarea id="p-cl"></textarea></div>
+    </div>
+
+    <h4 style="margin:14px 0 4px">Step 2 · Peer check <span class="time">8 min</span></h4>
+    <div class="g2">
+      <div>
+        <label class="fl" for="pc-name">Partner’s name</label><input type="text" id="pc-name">
+        <p class="note" style="margin-top:8px">Tick what your partner’s plan does well.</p>
+        <div class="checks" style="grid-template-columns:1fr">
+          <label><input type="checkbox">The thesis takes a clear position.</label>
+          <label><input type="checkbox">The thesis is limited or hedged — no absolute words.</label>
+          <label><input type="checkbox">Evidence is attributed (According to…).</label>
+          <label><input type="checkbox">The counterclaim is fair, not a straw man (Week 3).</label>
+          <label><input type="checkbox">The concession uses a signal (Admittedly, While…).</label>
+          <label><input type="checkbox">The rebuttal returns to the thesis.</label>
+        </div>
+      </div>
+      <div><label class="fl" for="pc-sug">One specific suggestion for my partner</label><textarea id="pc-sug" class="tall"></textarea></div>
+    </div>
+
+    <h4 style="margin:14px 0 4px">Step 3 · Draft <span class="time">15 min in class · finish at home</span></h4>
+    <textarea id="essay" class="essay" aria-label="Essay draft" placeholder="Start with your thesis paragraph…"></textarea>
+    <div class="meter" id="meter">
+      <span class="wc" id="wc">0 words · target 500–600</span>
+      <div class="track" aria-hidden="true"><div class="zone"></div><div class="fill" id="wfill"></div></div>
+    </div>
+    <p class="note" style="margin:0 0 4px">This week’s words in your draft (aim for at least 6) — <b id="vcount">0</b> used:</p>
+    <div class="vchips" id="vchips"></div>
+
+    <div class="community">
+      <h4>Community: Article 9 · A5 in progress</h4>
+      <p style="margin:4px 0">Read Article 9 on <a href="https://approachusa.mn.co/spaces/14080227/content" target="_blank" rel="noopener">Approach’s Community</a> and begin its assignment. A5 (Articles 8–9) is due in <b>Week 10</b>. Follow the instructions posted with the article. This essay draft is also practice for the Week 11 final exam essay.</p>
+    </div>
+    <p class="hyb"><b>Hybrid:</b> Step 2 in pairs: in-room partners swap screens; online partners share screens in a breakout room or paste their thesis and counterclaim into a private chat. If numbers are uneven, pair an in-room student (laptop + headphones) with an online student.</p>
+  </article>
+</section>
+
+<footer class="foot">
+  <b>Sources</b> (adapted and summarized for B2+ learners; read the full articles for complete context)
+  <ul>
+    <li>Flaherty, C. (2026, November 17). <a href="https://www.google.com/search?q=site%3Ainsidehighered.com+%22As+AI+Changes+How+Students+Approach+College%2C+Old+Challenges+Persist%22" target="_blank" rel="noopener">As AI changes how students approach college, old challenges persist</a>. <i>Inside Higher Ed</i>.</li>
+    <li>Bay, J. (2026, November 3). <a href="https://www.google.com/search?q=site%3Ainsidehighered.com+%225+Challenges+to+Student+Well-Being+in+the+Digital+Age%22" target="_blank" rel="noopener">5 challenges to student well-being in the digital age</a>. <i>Inside Higher Ed</i>.</li>
+  </ul>
+  Approach International Student Center · Current Issues — BP / AAP · Fall 2026 · Week 9
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = 'ci-bpaap-w9-v1';
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* word-bank selects */
+  var BANK = ['barrier','compound','counterproductive','excessive','intentionally','isolation','nuanced','one-size-fits-all','proactive','reliant','transparency','wagering'];
+  $$('select.wb').forEach(function(s){
+    s.innerHTML = '<option value="">choose</option>' + BANK.map(function(w){ return '<option>'+w+'</option>'; }).join('');
+  });
+
+  /* autosave */
+  var fields = $$('input,textarea,select').filter(function(el){ return !el.classList.contains('nosave'); });
+  fields.forEach(function(el, i){ if(!el.id && el.type !== 'radio') el.dataset.k = 'f' + i; });
+  function k(el){ return el.type === 'radio' ? 'r:' + el.name + ':' + el.value : (el.id || el.dataset.k); }
+  function read(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ return {}; } }
+  function load(){
+    var d = read();
+    fields.forEach(function(el){
+      var key = k(el); if(!(key in d)) return;
+      if(el.type === 'radio' || el.type === 'checkbox') el.checked = !!d[key]; else el.value = d[key];
+    });
+  }
+  var t, savedEl = $('#saved');
+  function save(){
+    var d = {};
+    fields.forEach(function(el){
+      if(el.type === 'radio' || el.type === 'checkbox'){ if(el.checked) d[k(el)] = true; }
+      else if(el.value) d[k(el)] = el.value;
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(d)); savedEl.textContent = 'Saved ✓'; }
+    catch(e){ savedEl.textContent = 'Not saved'; }
+  }
+  document.addEventListener('input', function(e){
+    if(e.target.classList && e.target.classList.contains('nosave')) return;
+    savedEl.textContent = 'Saving…'; clearTimeout(t); t = setTimeout(save, 400);
+  });
+  document.addEventListener('change', function(e){
+    if(e.target.classList && e.target.classList.contains('nosave')) return;
+    clearTimeout(t); t = setTimeout(save, 400);
+  });
+  load();
+
+  /* self-check */
+  function check(box){
+    var items = $$('[data-ans]', box), n = 0;
+    items.forEach(function(it){
+      var ok;
+      if(it.tagName === 'SELECT'){
+        ok = it.value === it.dataset.ans;
+        it.classList.remove('ok','no'); it.classList.add(ok ? 'ok' : 'no');
+      } else {
+        var c = $('input:checked', it); ok = !!c && c.value === it.dataset.ans;
+        it.classList.remove('ok','no'); it.classList.add(ok ? 'ok' : 'no');
+        $$('.opt', it).forEach(function(o){ o.classList.toggle('is-ans', $('input', o).value === it.dataset.ans); });
+        var ex = $('.exp', it); if(ex) ex.classList.add('show');
+      }
+      if(ok) n++;
+    });
+    var sc = $('.score', box); if(sc) sc.textContent = n + ' / ' + items.length + ' correct';
+  }
+  $$('.check').forEach(function(b){ b.addEventListener('click', function(){ check(b.closest('.quiz')); }); });
+
+  /* reveals */
+  $$('[data-reveal]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var m = document.getElementById(b.dataset.reveal);
+      var on = m.classList.toggle('show');
+      b.textContent = on ? b.textContent.replace('Show', 'Hide') : b.textContent.replace('Hide', 'Show');
+    });
+  });
+  $$('[data-reveal-guess]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var g = document.getElementById(b.dataset.revealGuess);
+      var on = g.classList.toggle('revealed');
+      b.textContent = on ? 'Hide the real numbers' : 'Show the real numbers';
+    });
+  });
+
+  /* essay counters */
+  var VOC = [['persist','persist'],['barrier','barrier'],['transparency','transparen'],['reliant','relian'],['nuanced','nuance'],['abstain','abstain'],['integrity','integrity'],['incentive','incentive'],
+             ['isolation','isolat'],['excessive','excessive'],['proactive','proactive'],['compound','compound'],['wagering','wager'],['counterproductive','counterproductive'],['intentionally','intentional'],['one-size-fits-all','one-size-fits-all'],
+             ['arguably','arguably'],['albeit','albeit'],['nevertheless','nevertheless'],['admittedly','admittedly']];
+  var chipsBox = $('#vchips');
+  chipsBox.innerHTML = VOC.map(function(v){ return '<span data-stem="'+v[1]+'">'+v[0]+'</span>'; }).join('');
+  var essay = $('#essay');
+  function counters(){
+    var txt = essay.value, words = (txt.trim().match(/\S+/g) || []).length;
+    var meter = $('#meter');
+    $('#wc').textContent = words + ' words · target 500–600';
+    $('#wfill').style.width = Math.min(100, words / 700 * 100) + '%';
+    meter.classList.toggle('inrange', words >= 500 && words <= 600);
+    meter.classList.toggle('over', words > 600);
+    var low = txt.toLowerCase(), used = 0;
+    $$('span', chipsBox).forEach(function(s){
+      var re = new RegExp('\\b' + s.dataset.stem.replace(/-/g, '\\-'));
+      var on = re.test(low); s.classList.toggle('on', on); if(on) used++;
+    });
+    $('#vcount').textContent = used;
+  }
+  essay.addEventListener('input', counters); counters();
+
+  /* timer */
+  var tin = $('#tmin'), tout = $('#tout'), tbtn = $('#tstart'), tbox = $('#timer'), left = 600, iv = null;
+  function show(){ var m = Math.floor(left / 60), s = left % 60; tout.textContent = m + ':' + (s < 10 ? '0' : '') + s; }
+  function stop(){ clearInterval(iv); iv = null; tbtn.textContent = 'Start'; }
+  tin.addEventListener('input', function(){ if(!iv){ left = Math.max(1, +tin.value || 1) * 60; tbox.classList.remove('done'); show(); } });
+  tbtn.addEventListener('click', function(){
+    if(iv){ stop(); return; }
+    if(left <= 0){ left = Math.max(1, +tin.value || 1) * 60; }
+    tbox.classList.remove('done'); tbtn.textContent = 'Pause';
+    iv = setInterval(function(){ left--; show(); if(left <= 0){ stop(); tbox.classList.add('done'); } }, 1000);
+  });
+  $('#treset').addEventListener('click', function(){ stop(); left = Math.max(1, +tin.value || 1) * 60; tbox.classList.remove('done'); show(); });
+  show();
+
+  /* clear */
+  $('#clear').addEventListener('click', function(){
+    if(!confirm('Clear all your answers on this worksheet? This cannot be undone.')) return;
+    try { localStorage.removeItem(KEY); } catch(e){}
+    fields.forEach(function(el){ if(el.type === 'radio' || el.type === 'checkbox') el.checked = false; else el.value = ''; });
+    $$('.ok,.no').forEach(function(e){ e.classList.remove('ok','no'); });
+    $$('.is-ans').forEach(function(e){ e.classList.remove('is-ans'); });
+    $$('.exp.show,.model.show').forEach(function(e){ e.classList.remove('show'); });
+    $$('.score').forEach(function(e){ e.textContent = ''; });
+    $$('[data-reveal]').forEach(function(b){ b.textContent = b.textContent.replace('Hide', 'Show'); });
+    var g = $('#guess'); g.classList.remove('revealed'); $('[data-reveal-guess]').textContent = 'Show the real numbers';
+    counters(); savedEl.textContent = 'Cleared';
+  });
+
+  /* print */
+  function fit(){ if(window.CSS && CSS.supports && CSS.supports('field-sizing','content')) return; $$('textarea').forEach(function(ta){ ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 4) + 'px'; }); }
+  window.addEventListener('beforeprint', fit);
+  window.addEventListener('afterprint', function(){ $$('textarea').forEach(function(ta){ ta.style.height = ''; }); });
+  $('#pdf').addEventListener('click', function(){ save(); window.print(); });
+})();
+
+</script>
+</body>
+</html>
